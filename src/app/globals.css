@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Color system: matched to HTML's primary (#202a7f), cyan, teal, charcoal ---------- */
+
+/* Light theme (default) */
+:root {
+  --background: 210 40% 98%;
+  /* slate-50 */
+  --foreground: 217 32% 17%;
+  /* slate-800 */
+  --border: 214 31% 91%;
+  /* slate-200 */
+  --muted: 209 40% 96%;
+  /* slate-100 */
+  --muted-foreground: 224 1% 43%;
+  /* charcoal */
+  --surface-elev-1: 0 0% 100%;
+  /* white */
+  --primary: 233 59% 31%;
+  /* #202a7f in HSL */
+  --primary-foreground: 0 0% 100%;
+  /* white text on primary */
+  --cyan: 196 100% 35%;
+  /* #0082b4 */
+  --teal: 175 100% 33%;
+  /* #00a99d */
+  --charcoal: 224 1% 43%;
+  /* #6d6e71 */
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 30px rgba(32, 42, 127, 0.15);
+  /* glow from HTML */
+  --shadow-strong: 0 0 0 2px rgba(255, 255, 255, 0.1), 0 12px 40px rgba(32, 42, 127, 0.2);
+}
+
+/* Dark theme variables */
+.dark {
+  --background: 228 84% 4%;
+  /* slate-950 */
+  --foreground: 209 40% 96%;
+  /* slate-100 */
+  --border: 217 32% 17%;
+  /* slate-800 */
+  --muted: 222 47% 11%;
+  /* slate-900 */
+  --muted-foreground: 212 26% 83%;
+  /* slate-300 */
+  --surface-elev-1: 222 47% 11%;
+  /* slate-900 */
+  --primary: 233 59% 31%;
+  /* same primary */
+  --primary-foreground: 0 0% 100%;
+  --cyan: 196 100% 35%;
+  --teal: 175 100% 33%;
+  --charcoal: 224 1% 43%;
+  /* keep same, but overridden in classes */
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.1), 0 8px 30px rgba(0, 0, 0, 0.3);
+  --shadow-strong: 0 0 0 2px rgba(0, 0, 0, 0.15), 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Global layout + typography ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+}
+
+/* Mobile menu overlay panel */
+.mobile-panel {
+  background: hsl(var(--surface-elev-1));
+  border-top: 1px solid hsl(var(--border));
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: var(--shadow);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  transform-origin: top center;
+  transition: transform 220ms cubic-bezier(.2, .9, .2, 1), opacity 180ms ease;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  transition: background-color 240ms ease, color 240ms ease;
+  font-feature-settings: "cv03" on, "ss01" on;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---------- Cards / surfaces ---------- */
+.card {
+  backdrop-filter: saturate(180%) blur(14px);
+  background: rgba(255, 255, 255, 0.06);
+  /* glassmorphism from HTML */
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.5rem;
+  /* rounded-3xl */
+  box-shadow: var(--shadow);
+  transition: all 200ms ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-strong);
+  border-color: hsl(var(--primary));
+}
+
+/* ---------- Navbar styling ---------- */
+header {
+  border-bottom: 1px solid hsl(var(--border));
+  backdrop-filter: blur(1px);
+  background: rgba(255, 255, 255, 0.7);
+  /* bg-white/70 */
+  transition: all 200ms ease;
+}
+
+.dark header {
+  background: hsl(var(--background));
+  /* dark:bg-slate-950/50 */
+}
